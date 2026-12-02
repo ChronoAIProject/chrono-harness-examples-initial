@@ -4,7 +4,7 @@
 
 ## 安装和检查
 
-官方工具由 Copier 9.19.1 从 [chrono-harness-copier 的固定提交](https://github.com/chrono-harness/chrono-harness-copier/tree/584769f3403d332c9c3851380082ad36b5ba70a2) 渲染。完整 21 项选择见 [模板答案](.chrono-harness/template-answers.yml)，逐工具版本和平台摘要见 [mise 配方](.config/mise/conf.d/chrono-harness.toml)。
+官方工具由 Copier 9.19.1 从 [chrono-harness-copier 的固定提交](https://github.com/chrono-harness/chrono-harness-copier/tree/6966bbf6ccb123c352cebab6dca13d61f0611b9b) 渲染。完整 21 项选择见 [模板答案](.chrono-harness/template-answers.yml)，逐工具版本和平台摘要见 [mise 配方](.config/mise/conf.d/chrono-harness.toml)。
 
 在新的检出中安装 mise，再从仓库根执行：
 
