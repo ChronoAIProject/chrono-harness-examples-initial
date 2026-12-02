@@ -26,7 +26,11 @@
       ".chrono-harness/config.json",
       ".chrono-harness/judges.json",
       ".chrono-harness/workflow.json",
-      ".chrono-harness/worktree.json"
+      ".chrono-harness/worktree.json",
+      ".chrono-harness/ci/bootstrap.sh",
+      ".chrono-harness/install-tools.sh",
+      ".config/mise/conf.d/chrono-harness.toml",
+      ".config/mise/conf.d/selected-chrono-harness.toml"
     ],
     "adoption_base": null,
     "operation_timeout_seconds": 120,

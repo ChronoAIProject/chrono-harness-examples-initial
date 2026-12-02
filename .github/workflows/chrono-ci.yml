@@ -62,7 +62,7 @@ jobs:
       - name: Bootstrap registered tools
         shell: bash
         run: |
-          '/bin/sh' '.chrono-harness/install.sh' '--host-root' '.'
+          '/bin/sh' '.chrono-harness/ci/bootstrap.sh'
       - name: Canonical harness check
         shell: bash
         env:

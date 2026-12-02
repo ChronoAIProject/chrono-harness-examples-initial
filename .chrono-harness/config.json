@@ -77,6 +77,40 @@
         "--version"
       ],
       "expected_version": null
+    },
+    {
+      "id": "mise",
+      "program": "mise",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": null
+    },
+    {
+      "id": "sh",
+      "program": "/bin/sh",
+      "resolution": "PATH-once",
+      "version_argv": [],
+      "expected_version": null
+    },
+    {
+      "id": "verus",
+      "program": "verus",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": null
+    },
+    {
+      "id": "cargo",
+      "program": "cargo",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": null
     }
   ],
   "protocol": {
@@ -118,9 +152,17 @@
       "GITHUB_REPOSITORY",
       "GITHUB_RUN_ID",
       "GITHUB_RUN_ATTEMPT",
-      "GH_TOKEN"
+      "GH_TOKEN",
+      "MISE_DATA_DIR",
+      "MISE_CACHE_DIR",
+      "MISE_STATE_DIR",
+      "MISE_TRUSTED_CONFIG_PATHS",
+      "RUSTUP_HOME",
+      "CARGO_HOME"
     ],
-    "values": {},
+    "values": {
+      "RUSTUP_TOOLCHAIN": "1.95.0"
+    },
     "inputs": [],
     "credential_environment": [
       "GH_TOKEN"
