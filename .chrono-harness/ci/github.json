@@ -16,9 +16,7 @@
   "timeout_minutes": 45,
   "bootstrap": [
     "/bin/sh",
-    ".chrono-harness/install.sh",
-    "--host-root",
-    "."
+    ".chrono-harness/ci/bootstrap.sh"
   ],
   "runner": ".chrono-harness/bin/chrono-harness",
   "generator": ".chrono-harness/bin/chrono-ci",

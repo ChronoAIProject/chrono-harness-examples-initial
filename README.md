@@ -1,23 +1,24 @@
 # chrono-harness 首次接入示例
 
-这是没有业务项目的文档宿主，用于验证明确的首次文件清单与后续普通变更。所有跟踪文件均登记到 `.chrono-harness/FILEMAP.json`；不从目录、语言或文件名推断测试，也不添加空项目或空 CI 单元。
+这是没有业务项目的文档宿主，用于验证明确的首次文件清单与后续普通变更。所有跟踪文件均登记到 `.chrono-harness/FILEMAP.json`。安装器变更按登记选择专属检查。
 
 ## 安装和检查
 
-本轮采用固定测试版 [v0.1.5-dev.44628055357.1.g342afa795c39b8273588ecf07f1acb89e843ae0d](https://github.com/ChronoAIProject/chrono-harness/releases/tag/v0.1.5-dev.44628055357.1.g342afa795c39b8273588ecf07f1acb89e843ae0d)。`.chrono-harness/distribution.json` 锁定清单、安装器摘要、长度和登记工具；生成的 Shell 入口验证这些字节，再调用 Rust 安装器。宿主不编译 Rust、不提交二进制、SDK 或缓存，也不需要 Python、sudo 或全局配置修改。
+官方工具由 Copier 9.19.1 从 [chrono-harness-copier 的固定提交](https://github.com/chrono-harness/chrono-harness-copier/tree/584769f3403d332c9c3851380082ad36b5ba70a2) 渲染。完整 21 项选择见 [模板答案](.chrono-harness/template-answers.yml)，逐工具版本和平台摘要见 [mise 配方](.config/mise/conf.d/chrono-harness.toml)。
 
-从仓库根执行：
+在新的检出中安装 mise，再从仓库根执行：
 
 ```sh
-sh .chrono-harness/install.sh --host-root .
-.chrono-harness/bin/chrono-harness check
+mise trust
+mise run harness-setup
+mise run harness-check
 ```
 
-需要 Git、POSIX Shell、curl 和该发布登记的摘要工具。当前 CI 平台仍为 macOS arm64／`macos-26`；公开发行包也提供 Linux，安装器存在不代表此示例已完成 Linux 的业务检查。
+`harness-setup` 先调用生成的 `.chrono-harness/install.sh --host-root .`，按原发行锁把本仓检查入口所用的程序安装到 `.chrono-harness/bin/`。该锁继续固定 [v0.1.5-dev.44628055357.1.g342afa795c39b8273588ecf07f1acb89e843ae0d](https://github.com/ChronoAIProject/chrono-harness/releases/tag/v0.1.5-dev.44628055357.1.g342afa795c39b8273588ecf07f1acb89e843ae0d)。然后 Copier 安装器解析并校验全部选定工具，供 mise 环境与安装验证使用。`harness-check` 转发至本仓原有的 `.chrono-harness/bin/chrono-harness check`。CI 保持 macOS arm64／`macos-26`，从登记的 bootstrap 钉住 mise 后执行同一安装任务。
 
 候选须已提交且检出干净。schema 4 的 `canonical_check` 明确选择本地工作树输入程序和 CI 事件输入程序，二者使用相同短命令。PR 检查固定合并提交，以第一父为基线并核第二父是事件 head；dev push 使用实际 before／after。Git 由本轮观察并绑定，不声称本地与 CI 的环境完全相同。
 
-有父提交的普通文档 DELTA 没有业务测试，但必须核文件清单、声明输入、生成工作流及真实检查报告。初始清单仅适用于已确认无父的事件；不能用初始模式跳过普通 DELTA。历史首次公开根为 `4ee7954241eb3c4a40e6cff2c8d2d67beb390a9a`，它及其旧安装锁只是历史事实，不能作为本轮采用成功的证据。
+有父提交的普通文档 DELTA 核对文件清单与声明输入。修改安装链时，同一检查还执行工作流校验、Verus 整根验证和安装配方的 Rust 行为断言。Verus 根为 `.chrono-harness/ci/host_adapters.rs`，编译输入包括实际安装入口、mise 选择和部署工作流。初始清单仅适用于已确认无父的事件；不能用初始模式跳过普通 DELTA。历史首次公开根为 `4ee7954241eb3c4a40e6cff2c8d2d67beb390a9a`，它及其旧安装锁只是历史事实，不能作为本轮采用成功的证据。
 
 ## 指南和 CI
 
